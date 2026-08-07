@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Odyssey — A Map of the Homecoming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void: #05070a;
+    --deep-sea: #0d1622;
+    --deep-sea-2: #101b2b;
+    --wine: #6e1f2b;
+    --wine-bright: #9c3140;
+    --bronze: #a9855a;
+    --bronze-dim: #6b5a3f;
+    --parchment: #e9dfc7;
+    --parchment-dim: #b9ae95;
+    --faded: #7c7867;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--void);
+    color:var(--parchment);
+    font-family:'EB Garamond', serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:1;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, rgba(233,223,199,0.35), transparent),
+      radial-gradient(1px 1px at 80% 10%, rgba(233,223,199,0.25), transparent),
+      radial-gradient(1px 1px at 60% 70%, rgba(233,223,199,0.3), transparent),
+      radial-gradient(1px 1px at 30% 85%, rgba(233,223,199,0.2), transparent),
+      radial-gradient(1px 1px at 90% 60%, rgba(233,223,199,0.25), transparent),
+      radial-gradient(1px 1px at 45% 40%, rgba(233,223,199,0.18), transparent);
+    background-size: 100% 100%;
+    opacity:0.6;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    height:100vh;
+    min-height:640px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    padding:2rem;
+  }
+
+  .hero__glow{
+    position:absolute;
+    left:50%;
+    bottom:-30%;
+    width:140%;
+    height:70%;
+    transform:translateX(-50%);
+    background:radial-gradient(ellipse at center, rgba(110,31,43,0.35) 0%, rgba(110,31,43,0.08) 40%, transparent 70%);
+    filter:blur(10px);
+    pointer-events:none;
+  }
+
+  .hero__waves{
+    position:absolute;
+    bottom:0; left:0; right:0;
+    height:38vh;
+    opacity:0.5;
+  }
+
+  .eyebrow{
+    font-family:'Cinzel', serif;
+    font-size:0.72rem;
+    letter-spacing:0.45em;
+    color:var(--bronze);
+    text-transform:uppercase;
+    margin-bottom:1.4rem;
+  }
+
+  .hero__greek{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.15rem;
+    color:var(--parchment-dim);
+    letter-spacing:0.12em;
+    margin-bottom:0.6rem;
+  }
+
+  .hero h1{
+    font-family:'Cinzel', serif;
+    font-weight:700;
+    font-size:clamp(2.6rem, 8vw, 6.2rem);
+    letter-spacing:0.06em;
+    color:var(--parchment);
+    line-height:1;
+    text-shadow: 0 0 60px rgba(169,133,90,0.25);
+  }
+
+  .hero__sub{
+    max-width:36em;
+    margin:1.6rem auto 0;
+    font-family:'Cormorant Garamond', serif;
+    font-size:clamp(1.05rem, 2vw, 1.35rem);
+    font-style:italic;
+    color:var(--parchment-dim);
+    line-height:1.5;
+  }
+
+  .scroll-cue{
+    position:absolute;
+    bottom:2.5rem;
+    left:50%;
+    transform:translateX(-50%);
+    font-family:'Cinzel', serif;
+    font-size:0.68rem;
+    letter-spacing:0.3em;
+    color:var(--bronze-dim);
+    text-transform:uppercase;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:0.6rem;
+  }
+
+  .scroll-cue span{
+    width:1px;
+    height:2.2rem;
+    background:linear-gradient(var(--bronze), transparent);
+    animation:pulse-down 2.2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-down{
+    0%{ transform:scaleY(0.4); opacity:0.3; transform-origin:top; }
+    50%{ transform:scaleY(1); opacity:1; transform-origin:top; }
+    100%{ transform:scaleY(0.4); opacity:0.3; transform-origin:top; }
+  }
+
+  /* ---------- INTRO STRIP ---------- */
+  .intro{
+    max-width:38em;
+    margin:0 auto;
+    padding: 8vh 2rem 4vh;
+    text-align:center;
+    position:relative;
+    z-index:2;
+  }
+  .intro p{
+    font-size:1.05rem;
+    color:var(--parchment-dim);
+    line-height:1.8;
+  }
+  .intro .rule{
+    width:60px;
+    height:1px;
+    background:var(--bronze-dim);
+    margin:2rem auto;
+  }
+
+  /* ---------- JOURNEY ---------- */
+  .journey{
+    position:relative;
+    max-width:1080px;
+    margin:0 auto;
+    padding: 6vh 1.5rem 22vh;
+    z-index:2;
+  }
+
+  .journey__track{
+    position:absolute;
+    left:50%;
+    top:0;
+    bottom:0;
+    width:1px;
+    transform:translateX(-50%);
+    background:linear-gradient(to bottom, transparent, var(--bronze-dim) 4%, var(--bronze-dim) 96%, transparent);
+  }
+
+  .journey__progress{
+    position:absolute;
+    left:50%;
+    top:0;
+    width:2px;
+    height:0%;
+    transform:translateX(-50%);
+    background:linear-gradient(to bottom, var(--wine-bright), var(--bronze));
+    box-shadow:0 0 12px rgba(156,49,64,0.6);
+    transition:height 0.1s linear;
+  }
+
+  .ship-marker{
+    position:absolute;
+    left:50%;
+    top:0;
+    width:26px;
+    height:26px;
+    transform:translate(-50%,-50%);
+    color:var(--parchment);
+    filter:drop-shadow(0 0 6px rgba(233,223,199,0.5));
+    transition:top 0.1s linear;
+    z-index:5;
+  }
+
+  .stop{
+    position:relative;
+    display:grid;
+    grid-template-columns: 1fr 90px 1fr;
+    align-items:center;
+    gap:1rem;
+    margin-bottom:16vh;
+    opacity:0;
+    transform:translateY(36px);
+    transition:opacity 0.9s ease, transform 0.9s ease;
+  }
+  .stop:last-child{ margin-bottom:4vh; }
+  .stop.active{ opacity:1; transform:translateY(0); }
+
+  .stop__node{
+    grid-column:2;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+  }
+  .stop__node-circle{
+    width:74px;
+    height:74px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--deep-sea-2), var(--deep-sea) 70%);
+    border:1px solid var(--bronze-dim);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--bronze-dim);
+    transition:border-color 0.6s ease, color 0.6s ease, box-shadow 0.6s ease;
+  }
+  .stop.active .stop__node-circle{
+    border-color:var(--bronze);
+    color:var(--parchment);
+    box-shadow:0 0 24px rgba(169,133,90,0.25);
+  }
+  .stop__node-circle svg{ width:32px; height:32px; }
+
+  .stop__num{
+    position:absolute;
+    top:-1.6rem;
+    left:50%;
+    transform:translateX(-50%);
+    font-family:'Cinzel', serif;
+    font-size:0.68rem;
+    letter-spacing:0.2em;
+    color:var(--faded);
+  }
+
+  .stop__text{
+    grid-column:1;
+    text-align:right;
+    padding-right:1rem;
+  }
+  .stop:nth-child(even) .stop__text{
+    grid-column:3;
+    text-align:left;
+    padding-right:0;
+    padding-left:1rem;
+  }
+
+  .stop__name-greek{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:0.95rem;
+    color:var(--faded);
+    letter-spacing:0.06em;
+    margin-bottom:0.25rem;
+  }
+
+  .stop__name{
+    font-family:'Cinzel', serif;
+    font-size:clamp(1.25rem, 2.4vw, 1.65rem);
+    letter-spacing:0.03em;
+    color:var(--parchment);
+    margin-bottom:0.5rem;
+  }
+
+  .stop__tagline{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.05rem;
+    color:var(--bronze);
+    margin-bottom:0.7rem;
+  }
+
+  .stop__body{
+    font-size:1rem;
+    line-height:1.7;
+    color:var(--parchment-dim);
+    max-width:34em;
+  }
+  .stop:nth-child(odd) .stop__body{ margin-left:auto; }
+  .stop:nth-child(even) .stop__body{ margin-right:auto; }
+
+  /* mobile */
+  @media (max-width:760px){
+    .journey__track{ left:37px; }
+    .journey__progress{ left:37px; }
+    .ship-marker{ left:37px; }
+    .stop{
+      grid-template-columns: 74px 1fr;
+      gap:1.2rem;
+    }
+    .stop__node{ grid-column:1; align-self:start; }
+    .stop__text, .stop:nth-child(even) .stop__text{
+      grid-column:2;
+      text-align:left;
+      padding:0;
+    }
+    .stop:nth-child(odd) .stop__body,
+    .stop:nth-child(even) .stop__body{ margin:0; }
+  }
+
+  /* ---------- FOOTER ---------- */
+  .footer{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    padding: 6vh 2rem 8vh;
+    border-top:1px solid var(--bronze-dim);
+    max-width:640px;
+    margin:0 auto;
+  }
+  .footer p.big{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.3rem;
+    color:var(--parchment-dim);
+    margin-bottom:1.2rem;
+    line-height:1.5;
+  }
+  .footer p.credit{
+    font-family:'Cinzel', serif;
+    font-size:0.65rem;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    color:var(--faded);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero__glow"></div>
+    <div class="eyebrow">Homer's</div>
+    <div class="hero__greek">ὈΔΥΣΣΕΙΑ</div>
+    <h1>THE ODYSSEY</h1>
+    <p class="hero__sub">A map of the ten years it took one man to sail home from a war he had already won.</p>
+    <div class="scroll-cue"><span></span>TRACE THE ROUTE</div>
+  </section>
+
+  <div class="intro">
+    <p>Troy fell in a single night. Getting home took a decade more — across the wine-dark sea, past monsters, gods, and the wreck of his own pride. Each landfall below is a place Odysseus was not supposed to survive.</p>
+    <div class="rule"></div>
+  </div>
+
+  <section class="journey" id="journey">
+    <div class="journey__track"></div>
+    <div class="journey__progress" id="progress"></div>
+    <div class="ship-marker" id="shipMarker">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 34h32l-4 8H12z"/>
+        <path d="M24 34V8"/>
+        <path d="M24 10l12 8H24z" fill="currentColor" stroke="none" opacity="0.85"/>
+      </svg>
+    </div>
+    <div id="stops"></div>
+  </section>
+
+  <footer class="footer">
+    <p class="big">Twenty years, in total. Ten to win a war he didn't start — and ten more to come home from it.</p>
+    <p class="credit">Mapped from Homer's Odyssey · Public Domain Epic</p>
+  </footer>
+
+<script>
+const ICON_ATTRS = 'viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+
+const stops = [
+  {
+    name:"Troy", greek:"Τροία",
+    tagline:"The war is won. The longer war begins.",
+    text:"Ten years of siege end in fire and a wooden horse. Odysseus loads his ships with plunder and pride, certain Ithaca is only weeks away. He does not yet know that Poseidon is already counting the debt he'll be owed.",
+    icon:`<path d="M24 6 L40 12 V24 C40 34 32 42 24 44 C16 42 8 34 8 24 V12 Z"/>`
+  },
+  {
+    name:"Ismarus", greek:"Ἴσμαρος",
+    tagline:"The first mistake, made in daylight.",
+    text:"Flush with victory, the fleet sacks the city of the Cicones. His men linger too long over the wine and the spoils, and the Cicones return with reinforcements. The Greeks flee with losses — a warning Odysseus doesn't heed.",
+    icon:`<path d="M20 8h8"/><path d="M22 8v4c-6 2-8 8-8 14c0 8 4 14 10 14s10-6 10-14c0-6-2-12-8-14V8"/><path d="M18 22h12"/>`
+  },
+  {
+    name:"The Lotus-Eaters", greek:"Λωτοφάγοι",
+    tagline:"Forgetting is its own kind of shipwreck.",
+    text:"A gentle island hides a stranger danger: a fruit that erases the wish to go home at all. Three scouts eat the lotus and forget Ithaca, forget their names, forget everything but the sweetness. Odysseus drags them back in chains of their own making.",
+    icon:`<path d="M24 40V24"/><path d="M24 24C16 20 14 10 18 6C22 10 22 18 24 24"/><path d="M24 24C26 18 26 10 30 6C34 10 32 20 24 24"/>`
+  },
+  {
+    name:"The Cyclops", greek:"Κύκλωψ",
+    tagline:"Cleverness, and the price of a name.",
+    text:"Trapped in the cave of a one-eyed giant, Odysseus blinds Polyphemus with a burning stake and escapes lashed beneath the sheep. Pride undoes the trick — he shouts his true name from the departing ship, and Polyphemus prays to his father, Poseidon, for revenge.",
+    icon:`<circle cx="24" cy="27" r="11"/><circle cx="24" cy="27" r="3.5" fill="currentColor" stroke="none"/><path d="M12 17Q24 8 36 17"/>`
+  },
+  {
+    name:"Aeolia", greek:"Αἰολία",
+    tagline:"So close he could smell the smoke of home.",
+    text:"The keeper of the winds gifts Odysseus a bag holding every storm but the one that would carry him safely home. Within sight of Ithaca, his crew opens it, hungry for imagined gold. The winds roar out and blow them back to where they started.",
+    icon:`<path d="M8 24c8-6 14-6 18-2s2 10-4 10s-6-6-2-8s10-2 14 2"/>`
+  },
+  {
+    name:"The Laestrygonians", greek:"Λαιστρυγόνες",
+    tagline:"A harbor that was always a trap.",
+    text:"Giants hurl boulders down from the cliffs, crushing eleven of the twelve ships at anchor in one afternoon. Only Odysseus's own vessel, moored outside the harbor's jaws, survives. The fleet that left Troy is now a single ship.",
+    icon:`<path d="M6 34L14 20L20 30L28 14L34 26L42 12"/><path d="M10 40L17 34" />`
+  },
+  {
+    name:"Aeaea — Circe", greek:"Αἰαία",
+    tagline:"A year lost to a sorceress's table.",
+    text:"Circe turns half his crew to swine with a touch of her wand, and only a herb from Hermes saves Odysseus from the same fate. He stays a year in her halls before his men remind him Ithaca is still waiting. Circe sends him onward — but first, to the dead.",
+    icon:`<path d="M16 10h16"/><path d="M18 10c0 8 2 12 6 12s6-4 6-12"/><path d="M24 22v14"/><path d="M18 40h12"/><circle cx="24" cy="5" r="1.4" fill="currentColor" stroke="none"/>`
+  },
+  {
+    name:"The Underworld", greek:"Νέκυια",
+    tagline:"To go forward, he must speak with the dead.",
+    text:"At the edge of the world, Odysseus pours blood into a pit and summons the shades of the fallen — his mother, his comrades, the blind prophet Tiresias. Tiresias tells him the way home exists, but warns of one island where hunger must be endured, not answered.",
+    icon:`<path d="M10 42V22C10 12 16 6 24 6S38 12 38 22V42"/><path d="M10 42h28"/><path d="M24 30c-2 3-3 5-3 7a3 3 0 0 0 6 0c0-2-1-4-3-7z" fill="currentColor" stroke="none" opacity="0.8"/>`
+  },
+  {
+    name:"The Sirens", greek:"Σειρῆνες",
+    tagline:"He wanted to hear it, and live.",
+    text:"Warned their song lures sailors onto the rocks, Odysseus seals his crew's ears with wax and has himself bound to the mast. He alone hears the Sirens' promise — and strains against his ropes the entire time his ship sails safely past.",
+    icon:`<path d="M8 32c6-14 18-20 32-18c-8 2-16 8-20 16c8-2 14-8 18-14"/><circle cx="14" cy="34" r="2.2" fill="currentColor" stroke="none"/><path d="M16.2 34V19"/>`
+  },
+  {
+    name:"Scylla & Charybdis", greek:"Σκύλλα καὶ Χάρυβδις",
+    tagline:"Between a monster and a whirlpool, choose the smaller grief.",
+    text:"A six-headed monster on one side, a ship-swallowing whirlpool on the other — no path through is unscathed. Odysseus steers toward Scylla, and she takes six of his men, one in each mouth, screaming, while he watches and cannot stop her.",
+    icon:`<path d="M10 8Q14 16 10 22"/><path d="M38 8Q34 16 38 22"/><path d="M24 30a6 6 0 1 1 -6 6a10 10 0 1 0 10-10"/>`
+  },
+  {
+    name:"Thrinacia", greek:"Θρινακία",
+    tagline:"The one hunger that was forbidden.",
+    text:"Storm-trapped on the island of Helios's sacred cattle, the starving crew swears not to touch them — and breaks the oath the moment Odysseus sleeps. Zeus answers with a thunderbolt. Every man dies but Odysseus, who alone kept faith with the warning.",
+    icon:`<circle cx="24" cy="22" r="8"/><path d="M14 16C10 12 8 6 10 4"/><path d="M34 16C38 12 40 6 38 4"/>`
+  },
+  {
+    name:"Ogygia — Calypso", greek:"Ὠγυγία",
+    tagline:"Seven years offered as paradise. He called it a cage.",
+    text:"Washed ashore alone, Odysseus is kept by the nymph Calypso, who offers him immortality if he will simply stay. He weeps on her beach every day for seven years, choosing a mortal wife and a mortal home over forever — until the gods finally order her to let him go.",
+    icon:`<path d="M12 24c0-4 4-6 8-6s4 2 4 6s-4 6-4 6s8 2 8-6s-4-6-8-6s-8 2-8 6z"/>`
+  },
+  {
+    name:"Scheria — The Phaeacians", greek:"Σχερία",
+    tagline:"A stranger's welcome, and a way home at last.",
+    text:"Shipwrecked and naked, Odysseus is found by Princess Nausicaä and welcomed into the court of the Phaeacians. There, for the first time, he tells his own story — and the king gives him a ship, asking nothing in return but that he finally go home.",
+    icon:`<path d="M8 34h32l-4 8H12z"/><path d="M24 34V10"/><path d="M24 12l10 6H24z" fill="currentColor" stroke="none" opacity="0.85"/>`
+  },
+  {
+    name:"Ithaca", greek:"Ἰθάκη",
+    tagline:"Twenty years, and one bow only he could draw.",
+    text:"He returns disguised as a beggar to a house overrun by suitors devouring his wealth and courting his wife. Only Odysseus can string his own bow — and when he does, the arrows fly, and the house that forgot him remembers exactly who he is.",
+    icon:`<path d="M10 38C16 30 20 20 24 8"/><ellipse cx="14" cy="32" rx="3" ry="1.5" transform="rotate(-35 14 32)" fill="currentColor" stroke="none" opacity="0.85"/><ellipse cx="18" cy="24" rx="3" ry="1.5" transform="rotate(-35 18 24)" fill="currentColor" stroke="none" opacity="0.85"/><ellipse cx="21" cy="15" rx="3" ry="1.5" transform="rotate(-35 21 15)" fill="currentColor" stroke="none" opacity="0.85"/>`
+  }
+];
+
+const container = document.getElementById('stops');
+stops.forEach((s, i) => {
+  const el = document.createElement('div');
+  el.className = 'stop';
+  el.innerHTML = `
+    <div class="stop__text">
+      <div class="stop__name-greek">${s.greek}</div>
+      <div class="stop__name">${s.name}</div>
+      <div class="stop__tagline">${s.tagline}</div>
+      <p class="stop__body">${s.text}</p>
+    </div>
+    <div class="stop__node">
+      <span class="stop__num">${String(i+1).padStart(2,'0')}</span>
+      <div class="stop__node-circle">
+        <svg ${ICON_ATTRS}>${s.icon}</svg>
+      </div>
+    </div>
+    <div></div>
+  `;
+  container.appendChild(el);
+});
+
+// reveal on scroll
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('active');
+  });
+}, { threshold: 0.35 });
+document.querySelectorAll('.stop').forEach(el => io.observe(el));
+
+// progress line + ship marker
+const journeyEl = document.getElementById('journey');
+const progressEl = document.getElementById('progress');
+const shipEl = document.getElementById('shipMarker');
+
+function updateProgress(){
+  const rect = journeyEl.getBoundingClientRect();
+  const vh = window.innerHeight;
+  const total = rect.height;
+  const traveled = Math.min(Math.max(vh * 0.5 - rect.top, 0), total);
+  const pct = total > 0 ? (traveled / total) * 100 : 0;
+  progressEl.style.height = pct + '%';
+  shipEl.style.top = traveled + 'px';
+}
+
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if (!ticking){
+    requestAnimationFrame(() => { updateProgress(); ticking = false; });
+    ticking = true;
+  }
+}, { passive: true });
+window.addEventListener('resize', updateProgress);
+updateProgress();
+</script>
+</body>
+</html>
